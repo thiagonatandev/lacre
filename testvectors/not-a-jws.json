@@ -1,0 +1,42 @@
+{
+  "id": "not-a-jws",
+  "attack": null,
+  "description": "Text that is not a JWS.",
+  "session": {
+    "sessionId": "0a2afb93-6373-4d0a-a040-0f51cdc452c6",
+    "nonce": "36WSZwAHGfDBLYPKNQsO9pbVISCAt3E1bVk2hk7pgk0",
+    "publicKey": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "cREh0TcrUYMc2F2ITk6aq-AkqUx_rj-hSEdULSAUC6Q",
+      "y": "aULjLPPY9XEIcte2yQQyAQawSVBMz1uTvpBZi-u4A14"
+    },
+    "challenge": {
+      "steps": [
+        {
+          "width": 1280,
+          "height": 720,
+          "frameRate": 15
+        },
+        {
+          "width": 320,
+          "height": 240,
+          "frameRate": 30
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "frameRate": 30
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "frameRate": 15
+        }
+      ]
+    }
+  },
+  "envelope": "this is not a JWS",
+  "imageBase64": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/EABQBAQAAAAAAAAAAAAAAAAAAAAT/xAAZEQACAwEAAAAAAAAAAAAAAAAEEQATIRT/2gAMAwEAAhEDEQA/AK2QBggnO9bhCSb1iU//2Q==",
+  "expectedCode": "SIGNATURE_INVALID"
+}

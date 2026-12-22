@@ -1,0 +1,42 @@
+{
+  "id": "a8-steps-reordered",
+  "attack": "A8",
+  "description": "The drawn steps answered in another order.",
+  "session": {
+    "sessionId": "0a2afb93-6373-4d0a-a040-0f51cdc452c6",
+    "nonce": "36WSZwAHGfDBLYPKNQsO9pbVISCAt3E1bVk2hk7pgk0",
+    "publicKey": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "cREh0TcrUYMc2F2ITk6aq-AkqUx_rj-hSEdULSAUC6Q",
+      "y": "aULjLPPY9XEIcte2yQQyAQawSVBMz1uTvpBZi-u4A14"
+    },
+    "challenge": {
+      "steps": [
+        {
+          "width": 1280,
+          "height": 720,
+          "frameRate": 15
+        },
+        {
+          "width": 320,
+          "height": 240,
+          "frameRate": 30
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "frameRate": 30
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "frameRate": 15
+        }
+      ]
+    }
+  },
+  "envelope": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImxhY3JlK2p3cyJ9.eyJ2IjoxLCJzZXNzaW9uSWQiOiIwYTJhZmI5My02MzczLTRkMGEtYTA0MC0wZjUxY2RjNDUyYzYiLCJub25jZSI6IjM2V1Nad0FIR2ZEQkxZUEtOUXNPOXBiVklTQ0F0M0UxYlZrMmhrN3BnazAiLCJjYXB0dXJlIjp7InNoYTI1NiI6IjI2YTRlNmRhNTUwNjg2MjA0ZGMwODVlZDdkNDQ5MGE0MmVlZjE0MjFjY2IzYTBkNDdlZTc5NjA4MzIxN2E0NzYiLCJieXRlcyI6MzAxLCJtaW1lIjoiaW1hZ2UvanBlZyJ9LCJyZXNwb25zZSI6eyJzdGVwcyI6W3sicmVxdWVzdGVkIjp7IndpZHRoIjozMjAsImhlaWdodCI6MjQwLCJmcmFtZVJhdGUiOjMwfSwib3V0Y29tZSI6ImFjY2VwdGVkIiwib2J0YWluZWQiOnsid2lkdGgiOjMyMCwiaGVpZ2h0IjoyNDAsImZyYW1lUmF0ZSI6MzB9LCJzd2l0Y2hNcyI6Njk0LjYsImludGVydmFsTWVkaWFuTXMiOjMzLjMsImludGVydmFsU3RkRGV2TXMiOjYuMX0seyJyZXF1ZXN0ZWQiOnsid2lkdGgiOjEyODAsImhlaWdodCI6NzIwLCJmcmFtZVJhdGUiOjE1fSwib3V0Y29tZSI6ImFjY2VwdGVkIiwib2J0YWluZWQiOnsid2lkdGgiOjEyODAsImhlaWdodCI6NzIwLCJmcmFtZVJhdGUiOjE1fSwic3dpdGNoTXMiOjY5NC42LCJpbnRlcnZhbE1lZGlhbk1zIjo2Ni43LCJpbnRlcnZhbFN0ZERldk1zIjo2LjF9LHsicmVxdWVzdGVkIjp7IndpZHRoIjoxOTIwLCJoZWlnaHQiOjEwODAsImZyYW1lUmF0ZSI6MzB9LCJvdXRjb21lIjoiYWNjZXB0ZWQiLCJvYnRhaW5lZCI6eyJ3aWR0aCI6MTkyMCwiaGVpZ2h0IjoxMDgwLCJmcmFtZVJhdGUiOjMwfSwic3dpdGNoTXMiOjY5NC42LCJpbnRlcnZhbE1lZGlhbk1zIjozMy4zLCJpbnRlcnZhbFN0ZERldk1zIjo2LjF9LHsicmVxdWVzdGVkIjp7IndpZHRoIjo2NDAsImhlaWdodCI6NDgwLCJmcmFtZVJhdGUiOjE1fSwib3V0Y29tZSI6ImFjY2VwdGVkIiwib2J0YWluZWQiOnsid2lkdGgiOjY0MCwiaGVpZ2h0Ijo0ODAsImZyYW1lUmF0ZSI6MTV9LCJzd2l0Y2hNcyI6Njk0LjYsImludGVydmFsTWVkaWFuTXMiOjY2LjcsImludGVydmFsU3RkRGV2TXMiOjYuMX1dfSwiZW52aXJvbm1lbnQiOnsic2RrVmVyc2lvbiI6IjAuMS4wIiwib3Blbk1zIjo1MzMsIm1heFdpZHRoIjoxOTIwLCJtYXhIZWlnaHQiOjEwODAsIm1heEZyYW1lUmF0ZSI6MzAsImV4cG9zZWRDb250cm9scyI6WyJicmlnaHRuZXNzIiwiZXhwb3N1cmVNb2RlIl19fQ.fUtSIBs31C2QjaTCfUSI__-CGafLLaz9kMK_g3JaCwe-7vD968xnV5kJeVg6WL2_-eKmKZ8HzxzkXxZBUWthOw",
+  "imageBase64": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/EABQBAQAAAAAAAAAAAAAAAAAAAAT/xAAZEQACAwEAAAAAAAAAAAAAAAAEEQATIRT/2gAMAwEAAhEDEQA/AK2QBggnO9bhCSb1iU//2Q==",
+  "expectedCode": "CHALLENGE_MISMATCH"
+}

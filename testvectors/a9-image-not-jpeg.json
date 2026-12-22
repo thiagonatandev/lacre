@@ -1,0 +1,42 @@
+{
+  "id": "a9-image-not-jpeg",
+  "attack": "A9",
+  "description": "Size and hash match the signed values, but the file is not a JPEG.",
+  "session": {
+    "sessionId": "0a2afb93-6373-4d0a-a040-0f51cdc452c6",
+    "nonce": "36WSZwAHGfDBLYPKNQsO9pbVISCAt3E1bVk2hk7pgk0",
+    "publicKey": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "cREh0TcrUYMc2F2ITk6aq-AkqUx_rj-hSEdULSAUC6Q",
+      "y": "aULjLPPY9XEIcte2yQQyAQawSVBMz1uTvpBZi-u4A14"
+    },
+    "challenge": {
+      "steps": [
+        {
+          "width": 1280,
+          "height": 720,
+          "frameRate": 15
+        },
+        {
+          "width": 320,
+          "height": 240,
+          "frameRate": 30
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "frameRate": 30
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "frameRate": 15
+        }
+      ]
+    }
+  },
+  "envelope": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImxhY3JlK2p3cyJ9.eyJ2IjoxLCJzZXNzaW9uSWQiOiIwYTJhZmI5My02MzczLTRkMGEtYTA0MC0wZjUxY2RjNDUyYzYiLCJub25jZSI6IjM2V1Nad0FIR2ZEQkxZUEtOUXNPOXBiVklTQ0F0M0UxYlZrMmhrN3BnazAiLCJjYXB0dXJlIjp7InNoYTI1NiI6IjM5NmViZDRiMjQxYjNiODU4YTY1Mzc1MmYxOTM3OTUxMWZjODk3M2RiODU0MGFkYTViOGFmNDk5YWUxYWQ5YTciLCJieXRlcyI6MzEsIm1pbWUiOiJpbWFnZS9qcGVnIn0sInJlc3BvbnNlIjp7InN0ZXBzIjpbeyJyZXF1ZXN0ZWQiOnsid2lkdGgiOjEyODAsImhlaWdodCI6NzIwLCJmcmFtZVJhdGUiOjE1fSwib3V0Y29tZSI6ImFjY2VwdGVkIiwib2J0YWluZWQiOnsid2lkdGgiOjEyODAsImhlaWdodCI6NzIwLCJmcmFtZVJhdGUiOjE1fSwic3dpdGNoTXMiOjY5NC42LCJpbnRlcnZhbE1lZGlhbk1zIjo2Ni43LCJpbnRlcnZhbFN0ZERldk1zIjo2LjF9LHsicmVxdWVzdGVkIjp7IndpZHRoIjozMjAsImhlaWdodCI6MjQwLCJmcmFtZVJhdGUiOjMwfSwib3V0Y29tZSI6ImFjY2VwdGVkIiwib2J0YWluZWQiOnsid2lkdGgiOjMyMCwiaGVpZ2h0IjoyNDAsImZyYW1lUmF0ZSI6MzB9LCJzd2l0Y2hNcyI6Njk0LjYsImludGVydmFsTWVkaWFuTXMiOjMzLjMsImludGVydmFsU3RkRGV2TXMiOjYuMX0seyJyZXF1ZXN0ZWQiOnsid2lkdGgiOjE5MjAsImhlaWdodCI6MTA4MCwiZnJhbWVSYXRlIjozMH0sIm91dGNvbWUiOiJhY2NlcHRlZCIsIm9idGFpbmVkIjp7IndpZHRoIjoxOTIwLCJoZWlnaHQiOjEwODAsImZyYW1lUmF0ZSI6MzB9LCJzd2l0Y2hNcyI6Njk0LjYsImludGVydmFsTWVkaWFuTXMiOjMzLjMsImludGVydmFsU3RkRGV2TXMiOjYuMX0seyJyZXF1ZXN0ZWQiOnsid2lkdGgiOjY0MCwiaGVpZ2h0Ijo0ODAsImZyYW1lUmF0ZSI6MTV9LCJvdXRjb21lIjoiYWNjZXB0ZWQiLCJvYnRhaW5lZCI6eyJ3aWR0aCI6NjQwLCJoZWlnaHQiOjQ4MCwiZnJhbWVSYXRlIjoxNX0sInN3aXRjaE1zIjo2OTQuNiwiaW50ZXJ2YWxNZWRpYW5NcyI6NjYuNywiaW50ZXJ2YWxTdGREZXZNcyI6Ni4xfV19LCJlbnZpcm9ubWVudCI6eyJzZGtWZXJzaW9uIjoiMC4xLjAiLCJvcGVuTXMiOjUzMywibWF4V2lkdGgiOjE5MjAsIm1heEhlaWdodCI6MTA4MCwibWF4RnJhbWVSYXRlIjozMCwiZXhwb3NlZENvbnRyb2xzIjpbImJyaWdodG5lc3MiLCJleHBvc3VyZU1vZGUiXX19.2OL4YRUs38Yyf4s1GR2B1yIOosF5AoOnqKWwBjWDnNQUKJ311ZaMn6hkTdtUV_ZZCPUxej27z54dfBK9Pz3G6A",
+  "imageBase64": "VGhpcyBpcyBwbGFpbiB0ZXh0LCBub3QgYSBKUEVHLg==",
+  "expectedCode": "IMAGE_INVALID"
+}
