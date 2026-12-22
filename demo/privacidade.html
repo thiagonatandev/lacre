@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Privacidade na demo do LACRE</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <p class="brand">LACRE</p>
+      <a href="/">Voltar para a demo</a>
+    </header>
+
+    <main class="text">
+      <h1>Privacidade na demo</h1>
+      <p>
+        Esta página explica o que acontece com os seus dados quando você usa a demo do LACRE.
+      </p>
+
+      <h2>Quem é responsável</h2>
+      <p>Responsável: Thiago Natan da Silva</p>
+      <p>Contato: <a href="mailto:thiagonatandev@gmail.com">thiagonatandev@gmail.com</a></p>
+
+      <h2>O que é tratado, e para quê</h2>
+      <h3>A imagem</h3>
+      <p>
+        A foto vai para o servidor, que confere se ela chegou igual à que saiu do seu navegador. Ela
+        fica só na memória durante essa conferência. Não vai para o banco de dados, para arquivos nem
+        para registros do servidor. A demo não faz reconhecimento facial.
+      </p>
+      <h3>A sessão</h3>
+      <p>
+        Para que cada envio valha uma vez só, o servidor guarda um identificador, um número
+        aleatório, uma chave pública criada para aquela captura, as resoluções sorteadas e os horários
+        de criação, de validade e de uso. Nada disso contém o seu nome.
+      </p>
+      <h3>As medições da câmera</h3>
+      <p>
+        O navegador mede como a câmera troca de resolução e envia esses dados junto com a foto, para
+        a conferência. Eles só são gravados se você marcar a opção de contribuir, que começa
+        desmarcada.
+      </p>
+      <p>
+        As medições servem para estudar como câmeras físicas e virtuais se comportam. Os resultados
+        podem ser publicados de forma agregada, sem divulgar medições individuais.
+      </p>
+      <p>Uma medição gravada contém:</p>
+      <ul>
+        <li>as resoluções pedidas, as que a câmera entregou, os tempos e o ritmo dos quadros;</li>
+        <li>os limites da câmera e os nomes dos controles que ela oferece;</li>
+        <li>a versão do SDK, o navegador com a versão principal e o sistema;</li>
+        <li>o tipo de câmera que você informou;</li>
+        <li>a data, sem horário.</li>
+      </ul>
+      <p>
+        Ela não contém a imagem, o nome da câmera, o endereço IP nem algo que a ligue à sessão.
+      </p>
+      <h3>O endereço IP</h3>
+      <p>
+        A demo não grava o seu IP. Para chegar ao servidor, os dados da página, inclusive a imagem,
+        passam pela infraestrutura da hospedagem, que também processa o seu IP para entregar a
+        página.
+      </p>
+      <h3>O que fica no seu navegador</h3>
+      <p>
+        A demo não usa cookies, não guarda nada no navegador e não carrega nada de outros sites. O
+        nome da sua câmera aparece na lista só para você escolher e não é enviado.
+      </p>
+
+      <h2>Por quanto tempo</h2>
+      <ul>
+        <li>Imagem: só durante a conferência.</li>
+        <li>Sessão: 24 horas. A limpeza roda a cada 10 minutos.</li>
+        <li>Medições: 180 dias, ou até você apagar.</li>
+      </ul>
+
+      <h2>Como apagar</h2>
+      <p>
+        Quando uma medição é gravada, a demo mostra um código. Use esse código na área
+        <a href="/#delete-title">Apagar uma medição</a> e o registro é apagado na hora.
+      </p>
+      <p>
+        O código aparece uma vez só. O servidor não guarda uma cópia e não sabe qual medição é a sua.
+        Sem o código, não dá para encontrar o registro, mas ele será apagado depois dos 180 dias.
+      </p>
+      <p>
+        Se você autorizou a gravação e a resposta do servidor se perdeu depois do envio, o código não
+        chega até você. Nesse caso, não sabemos se a sua medição foi gravada. Se foi, ela não contém
+        a imagem nem o nome da câmera, não pode ser apagada por código e será excluída em 180 dias.
+      </p>
+    </main>
+  </body>
+</html>
