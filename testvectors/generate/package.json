@@ -1,0 +1,11 @@
+{
+  "name": "lacre-testvectors",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node generate.mjs"
+  },
+  "dependencies": {
+    "jose": "6.3.1"
+  }
+}
