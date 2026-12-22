@@ -1,0 +1,31 @@
+# Development database only.
+name: lacre
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: lacre
+      POSTGRES_PASSWORD: lacre
+      POSTGRES_DB: lacre
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres:/var/lib/postgresql
+    configs:
+      - source: create-test-database
+        target: /docker-entrypoint-initdb.d/create-test-database.sql
+    healthcheck:
+      # Over TCP, because the temporary server used by init scripts only
+      # listens on the socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lacre", "-d", "lacre"]
+      interval: 2s
+      retries: 30
+
+configs:
+  create-test-database:
+    content: |
+      CREATE DATABASE lacre_test;
+
+volumes:
+  postgres:
