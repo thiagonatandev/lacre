@@ -1,0 +1,496 @@
+/* The tape is the one loud element: the yellow of security seals. Everything
+   else stays in cold paper greys and navy ink. */
+:root {
+  --paper: #e6ecef;
+  --sheet: #f8fafb;
+  --ink: #13233b;
+  --muted: #4c5c72;
+  --line: #b4c0ca;
+  --tape: #f3bd0a;
+  --tape-ink: #13233b;
+  --action: #1a4fa0;
+  --action-ink: #ffffff;
+  --broken: #ae2a1c;
+  --lettering: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+
+  color-scheme: light dark;
+  font: 1.0625rem/1.55 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1c2e;
+    --sheet: #18293f;
+    --ink: #e8eef4;
+    --muted: #a5b4c5;
+    --line: #3f546d;
+    --action: #9cc2ff;
+    --action-ink: #0f1c2e;
+    --broken: #ff9c8c;
+  }
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+ul,
+fieldset {
+  margin: 0;
+}
+
+h1,
+h2,
+.brand {
+  font-family: var(--lettering);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.3rem + 3.2vw, 3.25rem);
+}
+
+h2 {
+  font-size: 1.625rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--action);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 3px;
+}
+
+.bar,
+main {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.25rem;
+}
+
+.brand {
+  font-size: 1.375rem;
+}
+
+main {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 1.5rem 4rem;
+}
+
+main > *,
+.capture > * {
+  min-width: 0;
+}
+
+.intro {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+}
+
+.capture {
+  display: grid;
+  gap: 2rem;
+}
+
+.stage,
+.side,
+#result,
+#consent-details,
+.consent,
+#controls {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+/* Preview and tape */
+
+.stage {
+  gap: 0;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  aspect-ratio: 16 / 9;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+.frame > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.frame-empty {
+  display: grid;
+  gap: 1rem;
+  place-content: center;
+  justify-items: center;
+  padding: 1rem;
+  text-align: center;
+  background: var(--sheet);
+}
+
+.frame-empty p {
+  max-width: 24rem;
+  color: var(--muted);
+}
+
+.tape {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 2rem;
+  border: 1px dashed var(--line);
+}
+
+.tape span {
+  background: var(--tape);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.tape .closed {
+  transform: none;
+}
+
+.tape[data-state="closing"] .closed {
+  transition: transform 0.4s ease-out;
+}
+
+.tape[data-state="intact"],
+.tape[data-state="broken"] {
+  border-color: transparent;
+}
+
+/* Ends a transition still running, which would show a gap in the result. */
+.tape[data-state="intact"] span,
+.tape[data-state="broken"] span {
+  transition: none;
+}
+
+/* The tear runs through the middle segment. */
+.tape[data-state="broken"] span:nth-child(4) {
+  background: linear-gradient(100deg, var(--tape) 0 34%, transparent 34% 66%, var(--tape) 66%);
+}
+
+.status {
+  min-height: 1.55em;
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+/* Controls */
+
+button,
+select,
+input[type="text"] {
+  min-height: 2.875rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+}
+
+button {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--ink);
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.primary {
+  color: var(--action-ink);
+  background: var(--action);
+  border-color: transparent;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.field label,
+legend {
+  font-weight: 600;
+}
+
+.field > select,
+.field > input {
+  width: 100%;
+  min-width: 0;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding-block: 0.375rem;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0.125rem 0 0;
+  accent-color: var(--action);
+}
+
+.consent {
+  gap: 0.25rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--line);
+}
+
+.consent > .check {
+  font-weight: 600;
+}
+
+#consent-details {
+  padding-top: 0.75rem;
+  font-size: 1rem;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 0.25rem;
+}
+
+.hint {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.field-error {
+  font-weight: 600;
+  color: var(--broken);
+}
+
+.busy {
+  opacity: 0.55;
+}
+
+.notice {
+  padding: 0.875rem 1rem;
+  background: var(--sheet);
+  border: 1px solid var(--muted);
+}
+
+#error {
+  border: 2px solid var(--broken);
+}
+
+/* Result: a closed strip for what was checked, an open one for what was not */
+
+.verdict {
+  background: var(--sheet);
+  border: 1px solid transparent;
+}
+
+.verdict h3 {
+  padding: 0.625rem 1rem;
+  font-family: var(--lettering);
+  font-size: 1.375rem;
+}
+
+.verdict p {
+  padding: 0.75rem 1rem 1rem;
+}
+
+.verdict[data-state="intact"] h3 {
+  color: var(--tape-ink);
+  background: var(--tape);
+}
+
+.verdict[data-state="broken"] {
+  border-color: var(--broken);
+}
+
+.verdict[data-state="broken"] h3 {
+  color: var(--broken);
+}
+
+.verdict[data-state="unverified"] {
+  background: none;
+  border: 2px dashed var(--muted);
+}
+
+.stored {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.code-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+code {
+  padding: 0.5rem 0.75rem;
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  user-select: all;
+}
+
+/* Measurements */
+
+summary {
+  width: fit-content;
+  padding-block: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details > p {
+  max-width: 44rem;
+}
+
+.measurements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin-top: 1.25rem;
+}
+
+.measurements section {
+  min-width: 0;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.125rem 1rem;
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Deletion */
+
+.delete {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.delete form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Privacy page */
+
+.text {
+  display: block;
+  max-width: 48rem;
+}
+
+.text > * + * {
+  margin-top: 0.875rem;
+}
+
+.text > h2 {
+  margin-top: 2.5rem;
+}
+
+.text > h3 {
+  margin-top: 1.5rem;
+}
+
+.text ul {
+  padding-left: 1.25rem;
+}
+
+@media (min-width: 60rem) {
+  .capture {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 3rem;
+  }
+
+  .delete form {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tape[data-state="closing"] .closed {
+    transition: none;
+  }
+}

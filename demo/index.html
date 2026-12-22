@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Demo que confere se uma captura de câmera chegou íntegra ao servidor." />
+    <title>LACRE: demo de captura íntegra</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <p class="brand">LACRE</p>
+      <a href="/privacidade.html">Privacidade</a>
+    </header>
+
+    <main>
+      <noscript><p class="notice">Esta demo precisa de JavaScript para usar a câmera.</p></noscript>
+
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">A foto que saiu daqui é a mesma que chegou lá?</h1>
+        <p>
+          Esta demo tira uma foto com a sua câmera e confere se a imagem, a resposta da câmera e o
+          envio pertencem à mesma sessão e chegaram sem alteração.
+        </p>
+        <p>
+          <strong>Ela não diz se a câmera é real, se a pessoa é real nem se há deepfake.</strong>
+        </p>
+      </section>
+
+      <section class="capture" aria-label="Captura">
+        <div class="stage">
+          <div class="frame">
+            <video id="preview" aria-label="Prévia da câmera"></video>
+            <div id="frame-empty" class="frame-empty">
+              <p>
+                A imagem fica só na memória do servidor durante a conferência. Ela não é guardada.
+              </p>
+              <button id="open" type="button" class="primary">Abrir a câmera</button>
+            </div>
+          </div>
+          <div id="tape" class="tape" data-state="idle" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p id="status" class="status" role="status"></p>
+        </div>
+
+        <div class="side">
+          <p id="error" class="notice" role="alert" hidden></p>
+
+          <form id="controls" hidden>
+            <div class="field">
+              <label for="camera">Câmera</label>
+              <select id="camera"></select>
+            </div>
+
+            <div class="consent">
+              <label class="check">
+                <input id="consent" type="checkbox" autocomplete="off" aria-controls="consent-details" />
+                <span>Quero contribuir com as medições desta captura</span>
+              </label>
+              <p class="hint">É opcional. A demo funciona do mesmo jeito sem isso.</p>
+              <p class="hint">
+                As medições servem para estudar como câmeras físicas e virtuais se comportam. Os
+                resultados podem ser publicados de forma agregada, sem divulgar medições individuais.
+              </p>
+
+              <div id="consent-details" hidden>
+                <p>
+                  <strong>O que é guardado:</strong> as resoluções pedidas e as que a câmera
+                  entregou, os tempos de abertura e de troca, o ritmo dos quadros, os limites e os
+                  nomes dos controles da câmera, a versão do SDK, o navegador com a versão
+                  principal, o sistema, a sua resposta abaixo e a data, sem horário.
+                </p>
+                <p>
+                  <strong>O que não é guardado:</strong> a imagem, o nome da câmera, o endereço IP e
+                  qualquer dado que ligue a medição a esta sessão.
+                </p>
+                <p>
+                  <strong>Por quanto tempo:</strong> 180 dias. Você recebe um código para apagar
+                  antes, se quiser. A medição só é gravada se o envio chegar íntegro.
+                </p>
+                <fieldset id="kinds" aria-describedby="kind-error">
+                  <legend>Que tipo de câmera você está usando?</legend>
+                  <label class="check">
+                    <input type="radio" name="kind" value="physical" autocomplete="off" />
+                    <span>Física, do aparelho ou ligada por USB</span>
+                  </label>
+                  <label class="check">
+                    <input type="radio" name="kind" value="virtual" autocomplete="off" />
+                    <span>Virtual, como OBS ou Iriun</span>
+                  </label>
+                  <label class="check">
+                    <input type="radio" name="kind" value="unknown" autocomplete="off" />
+                    <span>Não sei</span>
+                  </label>
+                  <p id="kind-error" class="field-error" role="alert"></p>
+                </fieldset>
+              </div>
+            </div>
+
+            <button id="capture" type="submit" class="primary">Fazer a captura</button>
+            <p class="hint">
+              Leva cerca de 10 segundos. A prévia pode piscar ou mudar de formato enquanto a câmera
+              troca de resolução.
+            </p>
+          </form>
+
+          <div id="result" hidden>
+            <h2 id="result-title" tabindex="-1">Resultado</h2>
+            <div id="integrity" class="verdict">
+              <h3 id="integrity-title"></h3>
+              <p id="integrity-text"></p>
+            </div>
+            <div class="verdict" data-state="unverified">
+              <h3>Origem não verificada</h3>
+              <p>
+                A demo não sabe de onde a imagem veio. Pode ter sido uma câmera física, uma câmera
+                virtual ou um programa. Quem controla o próprio navegador consegue montar um envio
+                íntegro com qualquer imagem.
+              </p>
+            </div>
+
+            <div id="stored" class="stored" hidden>
+              <h3>Suas medições foram gravadas</h3>
+              <p id="code-label">Código para apagar:</p>
+              <p class="code-row">
+                <code id="code" aria-labelledby="code-label"></code>
+                <button id="copy" type="button">Copiar código</button>
+              </p>
+              <p id="copy-status" class="hint" role="status"></p>
+              <p>
+                Guarde o código agora. Ele não pode ser recuperado, porque o servidor não guarda uma
+                cópia.
+              </p>
+            </div>
+            <p id="not-stored" class="notice" hidden>
+              Nenhuma medição foi gravada, mesmo com a sua autorização. Não há nada para apagar.
+            </p>
+          </div>
+
+          <button id="again" type="button" class="primary" hidden>Abrir a câmera de novo</button>
+        </div>
+      </section>
+
+      <details id="measurements" hidden>
+        <summary>Ver as medições desta captura</summary>
+        <p>
+          Estes dados foram para o servidor junto com a imagem, para a conferência. Eles só
+          ficam guardados se você autorizou e o envio chegou íntegro.
+        </p>
+        <div id="measurements-content" class="measurements"></div>
+      </details>
+
+      <section class="delete" aria-labelledby="delete-title">
+        <h2 id="delete-title">Apagar uma medição</h2>
+        <form id="delete">
+          <div class="field">
+            <label for="delete-code">Código recebido depois da captura</label>
+            <input
+              id="delete-code"
+              type="text"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              aria-describedby="delete-status"
+            />
+          </div>
+          <button type="submit">Apagar medição</button>
+        </form>
+        <p id="delete-status" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>
