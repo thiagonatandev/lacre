@@ -1,0 +1,18 @@
+{
+  "name": "lacre-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm --prefix ../sdk run build && tsc && vite build",
+    "test:e2e": "npm run build && playwright test"
+  },
+  "dependencies": {
+    "lacre-sdk": "file:../sdk"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
+  }
+}
