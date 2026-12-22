@@ -1,0 +1,17 @@
+{
+  "name": "lacre-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "npm --prefix ../sdk run build && tsc",
+    "lab": "npm --prefix ../sdk run build && node src/main.ts"
+  },
+  "dependencies": {
+    "@playwright/test": "1.66.1",
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2"
+  }
+}
